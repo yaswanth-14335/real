@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Letter 💖</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family: 'Courier New', cursive;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+
+    /* Background image */
+    background:url("https://i.pinimg.com/736x/bc/03/9e/bc039e0bc38caed2ef4e4b03835362a3.jpg") no-repeat center/cover;
+}
+
+/* Overlay */
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    z-index:0;
+}
+
+/* Rain */
+.rain {position:fixed;width:100%;height:100%;z-index:1;}
+.drop {
+    position:absolute;
+    width:2px;height:15px;
+    background:rgba(255,255,255,0.4);
+    animation:fall linear infinite;
+}
+@keyframes fall {to{transform:translateY(100vh);}}
+
+/* Lightning */
+.flash{
+    position:fixed;
+    width:100%;height:100%;
+    background:white;
+    opacity:0;z-index:3;
+}
+.flash.active{animation:flash 0.4s;}
+@keyframes flash{
+    0%{opacity:0;}50%{opacity:0.9;}100%{opacity:0;}
+}
+
+/* Envelope */
+.envelope{
+    position:absolute;
+    width:250px;
+    height:150px;
+    background:#ff4b2b;
+    cursor:pointer;
+    z-index:5;
+}
+.envelope::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff416c;
+    clip-path:polygon(0 0, 50% 50%, 100% 0);
+    transition:0.7s;
+}
+.envelope.open::before{
+    transform:rotateX(180deg);
+}
+
+/* Letter */
+.letter{
+    display:none;
+    position:relative;
+    z-index:4;
+    width:90%;
+    max-width:700px;
+    background:#fffef5;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.5);
+    color:#333;
+}
+
+/* Hearts */
+.heart{
+    position:absolute;
+    color:red;
+    animation:float 5s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* Button */
+.from-btn{
+    display:none;
+    text-align:center;
+    margin-top:20px;
+}
+.from-btn a{
+    background:#ff4b2b;
+    color:white;
+    padding:10px 20px;
+    border-radius:20px;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="rain"></div>
+<div class="flash" id="flash"></div>
+
+<!-- Envelope -->
+<div class="envelope" id="envelope"></div>
+
+<!-- Letter -->
+<div class="letter" id="letter">
+    <div id="text"></div>
+    <div class="from-btn" id="fromBtn">
+        <a href="from.html">From 💖</a>
+    </div>
+</div>
+
+<script>
+/* Rain */
+function rain(){
+    let r=document.querySelector('.rain');
+    for(let i=0;i<100;i++){
+        let d=document.createElement('div');
+        d.className='drop';
+        d.style.left=Math.random()*100+'vw';
+        d.style.animationDuration=(0.5+Math.random())+'s';
+        r.appendChild(d);
+    }
+}
+rain();
+
+/* Lightning */
+function flash(){
+    let f=document.getElementById('flash');
+    f.classList.add('active');
+    setTimeout(()=>f.classList.remove('active'),400);
+}
+
+/* Hearts */
+function hearts(){
+    setInterval(()=>{
+        let h=document.createElement('div');
+        h.className='heart';
+        h.innerHTML='💖';
+        h.style.left=Math.random()*100+'vw';
+        h.style.fontSize=(20+Math.random()*20)+'px';
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),5000);
+    },300);
+}
+
+/* Typing */
+const msg=`My Dear ❤️,
+
+Every moment with you feels like a beautiful dream.
+Your smile lights up my world, and your presence brings peace to my heart.
+
+I don’t need anything more when I have you in my thoughts.
+You are my happiness, my calm, my everything.
+
+With love,
+Yaswanth 💖`;
+
+let i=0;
+function type(){
+    if(i===0){flash();hearts();}
+    if(i<msg.length){
+        document.getElementById('text').innerHTML+=msg.charAt(i);
+        i++;
+        setTimeout(type,40);
+    }else{
+        flash();
+        document.getElementById('fromBtn').style.display='block';
+    }
+}
+
+/* Envelope click */
+document.getElementById('envelope').onclick=function(){
+    this.classList.add('open');
+    setTimeout(()=>{
+        this.style.display='none';
+        document.getElementById('letter').style.display='block';
+        type();
+    },700);
+};
+</script>
+
+</body>
+</html>
